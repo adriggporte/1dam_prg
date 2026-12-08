@@ -1,2 +1,2 @@
 # 1dam_prg
-lo relacionado con programación en 1ºdam
+Lo relacionado con programación en 1ºdam

@@ -12,15 +12,16 @@ public class ListaReproduccion {
             switch (op) {
                 case "1" -> anadirCancion();
                 case "2" ->{
-                    System.out.println("Introduce la posición de la canción (0 la primera):");
-                    int index = scanner.nextInt();
+                    System.out.println("Introduce la posición de la canción:");
+                    int index = scanner.nextInt()-1;
                     anadirCancion(index);
                 }
                 case "3" -> eliminarCancion();
                 case "4" -> sustituirCancion();
                 case "5" -> buscarCancion();
                 case "6" -> mostrarLista();
-                case "7" -> menuContinuar = false;
+                case "7" -> moverCancion();
+                case "8" -> menuContinuar = false;
                 default -> System.out.println("Debes seleccionar una de las 7 opciones.");
             }
         }
@@ -37,7 +38,8 @@ public class ListaReproduccion {
                 4 - Sustituir canción por otra
                 5 - Buscar canción
                 6 - Mostrar lista
-                7 - Salir
+                7 - Mover canción de posición
+                8 - Salir
                 """);
         System.out.println("Selecciona una de las 7 opciones:");
         return scanner.nextLine().trim();
@@ -100,9 +102,29 @@ public class ListaReproduccion {
     static void mostrarLista() {
         int pos = 0;
         for (String cancion : listaCanciones) {
-            pos++;
             System.out.println("Canción: "+cancion);
             System.out.println("Posición: "+pos);
+            pos++;
         }
+    }
+
+    static void moverCancion() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Introduce la canción: ");
+        String cancion = scanner.nextLine().trim();
+        if (listaCanciones.contains(cancion)) {
+            System.out.println("Introduce la nueva posición: ");
+            int index = scanner.nextInt()-1;
+            if (index>=listaCanciones.size() || index < 0) {
+                System.out.println("Índice inválido.");
+            } else {
+                listaCanciones.remove(cancion);
+                listaCanciones.add(index, cancion);
+                System.out.println("Canción añadida correctamente.");
+            }
+        } else {
+            System.out.println("No se ha encontrado la canción.");
+        }
+
     }
 }

@@ -1,10 +1,9 @@
-import java.text.CollationElementIterator;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
 
-public class calificaciones {
+public class Calificaciones {
     static List<Integer> listaCalificaciones = new ArrayList<>(List.of(7, 4, 9, 3, 6, 9, 5, 8, 2, 10));
     public static String menu() {
         Scanner scanner = new Scanner(System.in);

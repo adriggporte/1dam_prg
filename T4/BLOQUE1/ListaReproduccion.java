@@ -22,7 +22,7 @@ public class ListaReproduccion {
                 case "6" -> mostrarLista();
                 case "7" -> moverCancion();
                 case "8" -> menuContinuar = false;
-                default -> System.out.println("Debes seleccionar una de las 7 opciones.");
+                default -> System.out.println("Debes seleccionar una de las 8 opciones.");
             }
         }
     }
